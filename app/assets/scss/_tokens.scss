@@ -1,0 +1,45 @@
+// ============================================================
+// NOCTE — Design Tokens
+// All CSS custom properties (design system primitives)
+// ============================================================
+
+:root {
+  // ----------------------------------------------------------
+  // Palette
+  // ----------------------------------------------------------
+  --bg:        #0C0B0A;   // Primary background (near-black)
+  --bg2:       #100E0B;   // Slightly lighter background
+  --bg3:       #131210;   // Card / surface background
+  --ink:       #F2EDE3;   // Primary text (warm off-white)
+  --muted:     #9C948A;   // Secondary / subdued text
+  --gold:      #C8A86B;   // Accent gold
+  --gold-soft: #E4CE9C;   // Lighter gold (hover states, highlights)
+  --line:      rgba(242, 237, 227, 0.10); // Subtle border / divider
+  --line2:     rgba(242, 237, 227, 0.18); // More visible border
+  --plate:     #0E0D0B;   // Plate / overlay background
+
+  // ----------------------------------------------------------
+  // Typography
+  // ----------------------------------------------------------
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Jost', sans-serif;
+
+  // ----------------------------------------------------------
+  // Layout
+  // ----------------------------------------------------------
+  --pad:      clamp(16px, 4vw, 48px); // Responsive horizontal padding
+  --max-w:    1520px;                 // Max content width
+  --header-h: 70px;                  // Fixed header height
+
+  // ----------------------------------------------------------
+  // Border Radius
+  // ----------------------------------------------------------
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  // ----------------------------------------------------------
+  // Motion
+  // ----------------------------------------------------------
+  --ease: cubic-bezier(0.2, 0.65, 0.2, 1); // Custom easing curve
+  --dur:  0.3s;                             // Default transition duration
+}

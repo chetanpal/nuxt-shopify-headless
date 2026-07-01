@@ -1,0 +1,99 @@
+// ============================================================
+// NOCTE — Animations & Keyframes
+// ============================================================
+
+// ------------------------------------------------------------
+// Keyframes
+// ------------------------------------------------------------
+
+// nc-fade — simple opacity reveal
+@keyframes nc-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+// nc-up — fade in with upward drift
+@keyframes nc-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// nc-marquee — continuous horizontal marquee (ticker)
+// Element must contain content duplicated so the loop is seamless.
+// Apply to a wrapper that is at least 200% wide.
+@keyframes nc-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+// ------------------------------------------------------------
+// Animation utility classes
+// ------------------------------------------------------------
+
+.anim-fade {
+  animation: nc-fade 0.6s ease both;
+}
+
+.anim-up {
+  animation: nc-up 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+}
+
+.anim-marquee {
+  animation: nc-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+// ------------------------------------------------------------
+// Scroll-driven reveal — nc-reveal
+// Progressive enhancement: only applied when the browser
+// supports animation-timeline (scroll-driven animations).
+// Guard with @supports to avoid breaking older browsers.
+// ------------------------------------------------------------
+@supports (animation-timeline: scroll()) {
+  @keyframes nc-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-reveal {
+    animation: nc-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+// ------------------------------------------------------------
+// Reduced motion — disable all animations for users who
+// have requested minimal motion via their OS settings.
+// ------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .anim-fade,
+  .anim-up,
+  .anim-marquee,
+  .anim-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

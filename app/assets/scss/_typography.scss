@@ -1,0 +1,104 @@
+// ============================================================
+// NOCTE — Typography
+// Font imports, heading scales, body text, utilities
+// ============================================================
+
+// ------------------------------------------------------------
+// Google Fonts import
+// Cormorant Garamond: display / editorial headings
+// Jost: UI / body copy
+// ------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+// ------------------------------------------------------------
+// Heading scale — Cormorant Garamond
+// clamp(min, preferred, max) for fluid type
+// ------------------------------------------------------------
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);     // 40px → 80px
+  font-weight: 300;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);  // 32px → 60px
+  font-weight: 300;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);   // 24px → 40px
+  font-weight: 400;
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);  // 20px → 32px
+  font-weight: 400;
+}
+
+h5 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem); // 18px → 24px
+  font-weight: 500;
+}
+
+h6 {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);  // 16px → 20px
+  font-weight: 500;
+}
+
+// ------------------------------------------------------------
+// Body text — Jost
+// ------------------------------------------------------------
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;       // 16px base
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+// ------------------------------------------------------------
+// Logo text
+// ------------------------------------------------------------
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem); // 20px → 26px
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
+}
+
+// ------------------------------------------------------------
+// Uppercase label utility
+// Used for tags, categories, nav items, captions
+// ------------------------------------------------------------
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 0.625rem; // 10px
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--muted);
+}
