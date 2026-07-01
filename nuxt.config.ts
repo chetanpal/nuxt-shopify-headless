@@ -42,7 +42,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://nocte.com',
+    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://nuxt-shopify-headless.vercel.app',
     name: 'NOCTE',
   },
 
@@ -50,7 +50,7 @@ export default defineNuxtConfig({
     identity: {
       type: 'Organization',
       name: 'NOCTE',
-      url: process.env.NUXT_PUBLIC_SITE_URL || 'https://nocte.com',
+      url: process.env.NUXT_PUBLIC_SITE_URL || 'https://nuxt-shopify-headless.vercel.app',
     },
   },
 

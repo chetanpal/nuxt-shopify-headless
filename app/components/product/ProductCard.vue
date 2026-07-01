@@ -29,13 +29,15 @@ function toggleWishlist() {
   <div class="nc-card">
     <NuxtLink :to="`/products/${product.handle}`" class="nc-card__image">
       <Badge v-if="product.badge" :text="product.badge" class="nc-card__badge" />
-      <button
-        class="nc-card__wish"
-        :aria-label="isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'"
-        @click.prevent="toggleWishlist"
-      >
-        {{ isWishlisted ? '♥' : '♡' }}
-      </button>
+      <ClientOnly>
+        <button
+          class="nc-card__wish"
+          :aria-label="isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'"
+          @click.prevent="toggleWishlist"
+        >
+          {{ isWishlisted ? '♥' : '♡' }}
+        </button>
+      </ClientOnly>
       <!-- Show actual product image if available, otherwise bottle render -->
       <img
         v-if="primaryImage"

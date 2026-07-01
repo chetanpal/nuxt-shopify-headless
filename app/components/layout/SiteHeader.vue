@@ -117,13 +117,15 @@
               stroke-width="1.25"
             />
           </svg>
-          <span
-            v-if="cartStore.totalQuantity > 0"
-            class="site-header__bag-count"
-            aria-hidden="true"
-          >
-            {{ cartStore.totalQuantity }}
-          </span>
+          <ClientOnly>
+            <span
+              v-if="cartStore.totalQuantity > 0"
+              class="site-header__bag-count"
+              aria-hidden="true"
+            >
+              {{ cartStore.totalQuantity }}
+            </span>
+          </ClientOnly>
         </button>
 
       </div>
