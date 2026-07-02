@@ -141,16 +141,10 @@ const uiStore = useUiStore()
 const cartStore = useCartStore()
 const route = useRoute()
 
-const { getCollections } = useProducts()
-const { data: shopCollections } = await useAsyncData('header-nav', () => getCollections())
+const { getMenu } = useMenus()
+const { data: menuItems } = await useAsyncData('main-menu', () => getMenu('main-menu'))
 
-const navItems = computed(() => {
-  const cols = (shopCollections.value ?? [])
-    .filter(c => c.handle !== 'frontpage')
-    .slice(0, 5)
-    .map(c => ({ label: c.title, path: `/collections/${c.handle}` }))
-  return [{ label: 'Shop All', path: '/collections/all' }, ...cols]
-})
+const navItems = computed(() => menuItems.value ?? [])
 
 function isActive(path: string): boolean {
   return route.path === path
