@@ -32,6 +32,7 @@ watch(() => route.fullPath, () => {
     <SiteFooter />
     <CartDrawer />
     <MobileMenu />
+    <SearchOverlay />
     <ToastContainer />
     <CookieBanner />
   </div>
