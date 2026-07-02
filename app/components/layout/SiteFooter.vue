@@ -13,31 +13,11 @@
           <p class="site-footer__tagline">{{ siteConfig.tagline }}</p>
         </div>
 
-        <!-- Shop column -->
-        <div class="site-footer__column">
-          <h3 class="site-footer__column-heading">Shop</h3>
+        <!-- Dynamic footer columns from Shopify menus -->
+        <div v-for="col in footerColumns" :key="col.handle" class="site-footer__column">
+          <h3 class="site-footer__column-heading">{{ col.title }}</h3>
           <ul class="site-footer__link-list" role="list">
-            <li v-for="link in siteConfig.footer.shop" :key="link.path" class="site-footer__link-item">
-              <NuxtLink :to="link.path" class="site-footer__link">{{ link.label }}</NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Info column -->
-        <div class="site-footer__column">
-          <h3 class="site-footer__column-heading">About</h3>
-          <ul class="site-footer__link-list" role="list">
-            <li v-for="link in siteConfig.footer.info" :key="link.path" class="site-footer__link-item">
-              <NuxtLink :to="link.path" class="site-footer__link">{{ link.label }}</NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Support column -->
-        <div class="site-footer__column">
-          <h3 class="site-footer__column-heading">Support</h3>
-          <ul class="site-footer__link-list" role="list">
-            <li v-for="link in siteConfig.footer.support" :key="link.path" class="site-footer__link-item">
+            <li v-for="link in col.items" :key="link.id" class="site-footer__link-item">
               <NuxtLink :to="link.path" class="site-footer__link">{{ link.label }}</NuxtLink>
             </li>
           </ul>
@@ -78,6 +58,23 @@
 import { siteConfig } from '~/config/site'
 
 const currentYear = new Date().getFullYear()
+
+const { getMenu } = useMenus()
+
+const footerMenuHandles = ['footer-shop', 'footer-info', 'footer-support']
+
+const { data: footerMenus } = await useAsyncData('footer-menus', async () => {
+  const results = await Promise.all(
+    footerMenuHandles.map(handle => getMenu(handle))
+  )
+  return footerMenuHandles.map((handle, i) => ({
+    handle,
+    title: handle.replace('footer-', '').replace(/^\w/, c => c.toUpperCase()),
+    items: results[i],
+  }))
+})
+
+const footerColumns = computed(() => footerMenus.value ?? [])
 </script>
 
 <style scoped lang="scss">
